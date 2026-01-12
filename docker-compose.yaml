@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  repo1-golang:
+    image: mirzaevu/repo1-golang:latest
+    container_name: repo1-golang
+    ports:
+      - "8081:80"
+    environment:
+      DB_URL: "postgres://admin:supersecret@10.10.10.1:5432/exam-db"
+      POD_IP: "127.0.0.1"
+    restart: unless-stopped
+
+  repo2-node:
+    image: mirzaevu/repo2-node:latest
+    container_name: repo2-node
+    ports:
+      - "8082:80"
+    environment:
+      DB_URL: "postgres://admin:supersecret@10.10.10.1:5432/exam-db"
+      POD_IP: "127.0.0.1"
+    restart: unless-stopped
+
+  repo3-python:
+    image: mirzaevu/repo3-python:latest
+    container_name: repo3-python
+    ports:
+      - "8083:8080"
+    environment:
+      DB_URL: "postgres://admin:supersecret@10.10.10.1:5432/exam-db"
+      POD_IP: "127.0.0.1"
+    restart: unless-stopped
